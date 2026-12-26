@@ -1,0 +1,14 @@
+---
+- hosts: localhost
+  tasks: 
+    - name: Make Sure we can connect to the machine 
+      ping: 
+    - name: Install PHP
+      community.general.homebrew:
+        name: php 
+        state: present 
+        update_homebrew: true 
+    - name: Install mySQL
+      community.general.homebrew: 
+        name: mySQL
+        state: present
